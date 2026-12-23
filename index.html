@@ -7,23 +7,33 @@
     <title>Refilo — test build</title>
     <link rel="icon" type="image/png" href="icon.png" />
     <style>
-      body { margin: 0; font-family: system-ui, sans-serif; background: #f4f7fa; color: #102a43; }
-      main { max-width: 26rem; margin: 0 auto; padding: 3rem 1.25rem; text-align: center; }
-      img { width: 96px; height: 96px; }
-      a.button { display: block; margin: 0.75rem 0; padding: 0.9rem; border-radius: 0.75rem; font-weight: 600;
-        text-decoration: none; background: #1677d2; color: #fff; }
-      a.button.secondary { background: #fff; color: #1677d2; border: 1px solid #1677d2; }
-      p { line-height: 1.5; color: #486581; }
+      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif;
+        background: linear-gradient(#0b192c, #0f2542 320px, #0f2542); color: #0b192c; }
+      header, .content { box-sizing: border-box; width: 100%; max-width: 28rem; margin: 0 auto; padding: 24px 16px; }
+      header { padding-bottom: 32px; color: #fff; }
+      header img { width: 64px; height: 64px; }
+      h1 { margin: 24px 0 8px; font-size: 32px; }
+      header p { margin: 0; color: #cbd5e1; line-height: 1.5; }
+      main { flex: 1; background: #f8fafc; border-radius: 32px 32px 0 0; }
+      a.button { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: 8px;
+        border-radius: 999px; font-weight: 600; text-decoration: none; background: #2563eb; color: #fff; }
+      a.button.secondary { box-sizing: border-box; background: #fff; color: #2563eb; border: 1px solid #e2e8f0; }
+      a.button:active { opacity: 0.8; transform: scale(0.98); }
+      .content p { margin: 16px 0 0; line-height: 1.5; color: #64748b; font-size: 14px; }
     </style>
   </head>
   <body>
-    <main>
+    <header class="top">
       <img src="icon.png" alt="" />
       <h1>Refilo</h1>
       <p>Water delivery management for refilling stations. This is a test build.</p>
-      <a class="button" href="https://github.com/jeddausan/refilo-app/releases/latest/download/refilo.apk">Download for Android</a>
-      <a class="button secondary" href="app/">Open in the browser</a>
-      <p>On Android, allow your browser to install apps when it asks. On iPhone, use the browser version.</p>
+    </header>
+    <main>
+      <div class="content">
+        <a class="button" href="https://github.com/jeddausan/refilo-app/releases/latest/download/refilo.apk">Download for Android</a>
+        <a class="button secondary" href="app/">Open in the browser</a>
+        <p>On Android, allow your browser to install apps when it asks. On iPhone, use the browser version.</p>
+      </div>
     </main>
   </body>
 </html>
