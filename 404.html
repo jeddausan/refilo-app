@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/refilo-app/app/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/refilo-app/app/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Refilo — Water Delivery Management</title>
+    <meta name="description" content="Orders, deliveries, gallon tracking and customer balances for water refilling stations in the Philippines." />
+    <!--
+      Pick the manifest for this page BEFORE the browser reads it:
+      - /shop/{slug}/*  -> that store's customer app (start page = the storefront)
+      - anything else   -> the Refilo Driver app (start page = /driver)
+    -->
+    <script>
+      (function () {
+        var base = '/refilo-app/app/';
+        var m = location.pathname.slice(base.length - 1).match(/^\/shop\/([^\/]+)/);
+        // A store's manifest comes from the server, so it only works when the website and server share an address.
+        if (m && base !== '/') return;
+        var link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = m
+          ? '/api/v1/public/stores/' + encodeURIComponent(m[1]) + '/manifest.webmanifest'
+          : base + 'manifest.webmanifest';
+        document.head.appendChild(link);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/refilo-app/app/assets/index-B9PA423b.js"></script>
+    <link rel="stylesheet" crossorigin href="/refilo-app/app/assets/index-BT32v-P3.css">
+  <script id="vite-plugin-pwa:register-sw" src="/refilo-app/app/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
